@@ -34,11 +34,18 @@ type Block struct {
 	// serialize integers as hexadecimal values. This does not conform to the JSON
 	// standard, and, as such, cannot be unmarshalled by encoding/json.
 	Id        json.RawMessage `json:"ident"`
-	// distance in X and Y between the ship's origin (usually set to its center of mass on
-	// export) and the centroid of the block.
+	// distance in X and Y between the ship's origin (usually set to its center
+	// of mass on export) and the centroid of the block. Measured in game length
+	// units.
 	Offset    [2]float64      `json:"offset"`
+	// Angle in radians at which the block is oriented measured off of the
+	// ship's forward direction vector.
 	Angle     float64         `json:"angle"`
+	// Command field for command module blocks. If the block is a command
+	// module, it must have a command field defining its command flags.
 	Command   *CommandData    `json:"command,omitempty"`
+	// Weapon group setting. If the block is a weapon, this field is likely
+	// populated.
 	BindingId int             `json:"bindingId,omitempty"`
 }
 
