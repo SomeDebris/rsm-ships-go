@@ -153,15 +153,17 @@ func UnmarshalShipFromFile(path string) (Ship, error) {
 	if err := json.Unmarshal([]byte(content), &ship); err != nil {
 		return Ship{}, err
 	}
+	
+	ship.RemoveNilIds()
 
-	return ship.RemoveNilIds(), nil
+	return ship, nil
 }
 
 // Remove all blocks with Nil or undefined block IDs. In Reassembly, an example
 // of a block with a nil ID are the useless square-shaped sometimes-launchable
 // blocks on a ship left near or on launchers after exiting and re-entering the
 // sandbox.
-func (ship *Ship) RemoveNilIds() Ship {
+func (ship *Ship) RemoveNilIds() {
 	// new_blocks := make([]blocks
 	blocks := 0
 
@@ -181,8 +183,6 @@ func (ship *Ship) RemoveNilIds() Ship {
 	}
 
 	ship.Blocks = new_blocks
-
-	return *ship
 }
 
 // Marshal Ship ship to file at path. Should use ".json" file extension.
