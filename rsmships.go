@@ -114,7 +114,7 @@ type Fleet struct {
 
 // A dummy datatype to unmarshal data to to determine whether the data is a Ship
 // file or a Fleet file
-type UnprocessedShip struct {
+type unprocessedShip struct {
 	// The name of the fleet. If this field exists, the data defines a Fleet
 	// file. If this field does not exist, the data defines a different type of
 	// file.
@@ -128,7 +128,7 @@ func IsReassemblyJSONFileFleet(path string) (bool, error) {
 		return false, err
 	}
 
-	var idk UnprocessedShip
+	var idk unprocessedShip
 
 	if err := json.Unmarshal([]byte(content), &idk); err != nil {
 		return false, err
